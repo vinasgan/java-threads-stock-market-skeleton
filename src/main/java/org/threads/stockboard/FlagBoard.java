@@ -13,7 +13,7 @@ class FlagBoard {
      * TODO: change this declaration so that traders in mode B always notice
      *       that the market has closed.
      */
-    boolean flagB = true;
+    volatile boolean flagB = true;
 
     /** Closes the market (given). */
     void close() {

@@ -6,11 +6,17 @@ package org.threads.stockboard;
 class QuoteBoardB extends QuoteBoard {
     // TODO: declare the fields bid (initial value 0) and ask (initial value SPREAD),
     //       both of type int.
+    int bid = 0;
+    int ask = SPREAD;
 
     @Override
     void publish(int p) {
         // TODO: bid = p;  then  ask = p + SPREAD;  (two separate assignments)
         //       Apply the protection described in the class comment.
+        synchronized (this) {
+            bid = p;
+            ask = p + SPREAD;
+        }
     }
 
     @Override
@@ -18,6 +24,8 @@ class QuoteBoardB extends QuoteBoard {
         // TODO: read bid into a local variable, then read ask into another one,
         //       and return (ask - bid) == SPREAD.
         //       Apply the protection described in the class comment.
-        return true; // placeholder: replace
+        int snapshotBid = bid;
+        int snapshotAsk = ask;
+        return (ask - bid) == SPREAD;
     }
 }

@@ -37,13 +37,19 @@ class Trader extends Thread {
                 // TODO: while the market is open (flagA), count a tick: t++
                 //       The loop body must contain nothing else:
                 //       no println, no sleep, no other method calls.
+                while (board.flagA) t++;
             }
             case B -> {
                 // TODO: the same loop, but watching flagB.
+                while (board.flagB) t++;
             }
             case A_WITH_SLEEP -> {
                 // TODO: the same loop as in case A, but additionally call
                 //       StockBoard.sleepMs(1) in every iteration.
+                while (board.flagA) {
+                    t++;
+                    StockBoard.sleepMs(1);
+                }
             }
         }
         ticks = t;
